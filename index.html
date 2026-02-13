@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just a Few Questions ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #120407, #3a0a14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* FLOATING BACKGROUND */
+.floating-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-bg span {
+  position: absolute;
+  bottom: -10%;
+  opacity: 0.45;
+  animation: floatUp linear infinite;
+  font-size: 22px;
+}
+
+.floating-bg span:nth-child(1) { left: 5%; animation-duration: 18s; }
+.floating-bg span:nth-child(2) { left: 15%; animation-duration: 24s; }
+.floating-bg span:nth-child(3) { left: 25%; animation-duration: 20s; }
+.floating-bg span:nth-child(4) { left: 35%; animation-duration: 26s; }
+.floating-bg span:nth-child(5) { left: 45%; animation-duration: 22s; }
+.floating-bg span:nth-child(6) { left: 55%; animation-duration: 28s; }
+.floating-bg span:nth-child(7) { left: 65%; animation-duration: 21s; }
+.floating-bg span:nth-child(8) { left: 75%; animation-duration: 27s; }
+.floating-bg span:nth-child(9) { left: 85%; animation-duration: 23s; }
+
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.45; }
+  to { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+/* MAIN CARD */
+.card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 40, 70, 0.25),
+    rgba(120, 0, 30, 0.25)
+  );
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: 36px 30px;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+
+  box-shadow:
+    0 0 25px rgba(255, 0, 70, 0.7),
+    0 0 60px rgba(255, 0, 70, 0.45);
+
+  animation: heartbeat 2.5s infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.02); }
+  40% { transform: scale(0.98); }
+  60% { transform: scale(1.03); }
+  80% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.question {
+  font-size: 1.05rem;
+  margin: 22px 0;
+  min-height: 64px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+button {
+  background: linear-gradient(135deg, #ff4b6e, #ff1f4c);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 24px;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: rgba(255,255,255,0.25);
+}
+
+.hidden { display: none; }
+
+.answers-box {
+  text-align: left;
+  background: rgba(255,255,255,0.1);
+  padding: 16px;
+  border-radius: 14px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING BACKGROUND -->
+<div class="floating-bg">
+  <span>🤍</span>
+  <span>🌹</span>
+  <span>🕶️</span>
+  <span>🤍</span>
+  <span>🌹</span>
+  <span>🕶️</span>
+  <span>🤍</span>
+  <span>🌹</span>
+  <span>🕶️</span>
+</div>
+
+<div class="card">
+
+  <!-- STEP 1 -->
+  <div id="stepName">
+    <h1>Hey…</h1>
+    <p>Before we start, can you tell me your name? 🤍</p>
+    <input id="nameInput" placeholder="Your name">
+    <br><br>
+    <button onclick="startQuestions()">Okay</button>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="stepQuestions" class="hidden">
+    <h1 id="titleName"></h1>
+    <p>Just answer honestly… 💗</p>
+    <div id="question" class="question"></div>
+    <div id="buttons" class="buttons"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="stepResult" class="hidden">
+    <h1 id="resultTitle"></h1>
+    <p>Thank you for answering 🤍</p>
+    <div class="answers-box" id="answersBox"></div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  { text: "What do you want in a boy? 💭💙", type: "text" },
+  { text: "Am I loyal enough for you? 🤍", type: "yesno" },
+  { text: "Am I good enough for you? 🥺❤️", type: "yesno" },
+
+  {
+    text: "Diet Coke 🥤 or Me? ❤️😌",
+    type: "choice",
+    options: ["Diet Coke 🥤", "Me ❤️"]
+  },
+
+  { text: "Do I make you smile even a little? 😊✨", type: "yesno" },
+
+  {
+    text: "Sweet or slightly annoying? 😌😅",
+    type: "choice",
+    options: ["Sweet 💗", "Slightly annoying 😜"]
+  },
+
+  { text: "Have you ever had a dream about me? 🌙💭", type: "yesno" },
+  { text: "Will you always be by my side? 🤝❤️", type: "yesno" },
+  { text: "Will you be my Valentine? 💌🌹", type: "yesno" }
+];
+
+let current = 0;
+let herName = "";
+const answers = [];
+
+function startQuestions() {
+  herName = nameInput.value.trim();
+  if (!herName) return;
+  stepName.classList.add("hidden");
+  stepQuestions.classList.remove("hidden");
+  titleName.textContent = herName + ", can I ask you something?";
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const q = questions[current];
+  question.textContent = herName + ", " + q.text;
+  buttons.innerHTML = "";
+
+  if (q.type === "text") {
+    const input = document.createElement("input");
+    input.placeholder = "Type your answer…";
+    input.onkeydown = e => {
+      if (e.key === "Enter") submitText(input.value);
+    };
+    buttons.appendChild(input);
+    const btn = document.createElement("button");
+    btn.textContent = "Next";
+    btn.onclick = () => submitText(input.value);
+    buttons.appendChild(btn);
+  }
+
+  if (q.type === "yesno") {
+    createButton("Yes");
+    createButton("No", true);
+  }
+
+  if (q.type === "choice") {
+    q.options.forEach(opt => createButton(opt));
+  }
+}
+
+function createButton(label, secondary=false) {
+  const btn = document.createElement("button");
+  btn.textContent = label;
+  if (secondary) btn.classList.add("secondary");
+  btn.onclick = () => answer(label);
+  buttons.appendChild(btn);
+}
+
+function submitText(val) {
+  if (!val) return;
+  answers.push({ q: questions[current].text, a: val });
+  next();
+}
+
+function answer(val) {
+  answers.push({ q: questions[current].text, a: val });
+  next();
+}
+
+function next() {
+  current++;
+  if (current < questions.length) loadQuestion();
+  else showResult();
+}
+
+function showResult() {
+  stepQuestions.classList.add("hidden");
+  stepResult.classList.remove("hidden");
+  resultTitle.textContent = "Thank you, " + herName + " 🤍";
+  answersBox.innerHTML = answers.map(x =>
+    `<b>${x.q}</b><br>${x.a}<br><br>`
+  ).join("");
+}
+</script>
+
+</body>
+</html>
